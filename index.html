@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="bg"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="icon" href="./favicon.svg" type="image/svg+xml" /><link href="./_app/immutable/entry/start.CpFZ3RMo.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BKng2hJb.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BjXpue7t.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/ueyGb5dU.js" rel="modulepreload">
+		<link href="./_app/immutable/entry/app.ocJLtRi6.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CvL-nH3F.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DNQVrmDs.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/DpFae5q7.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CCx6YYf5.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/0.BdGSk7CD.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/CMhd_4TP.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/2RWRcy4t.js" rel="modulepreload">
+		<link href="./_app/immutable/nodes/2.CjKYKMo8.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/COuSHyvf.js" rel="modulepreload">
+		<link href="./_app/immutable/chunks/BQZjhdmo.js" rel="modulepreload">
+		<!--1uha8ag--><!----><title>EmotionCity</title>
+		<link href="./_app/immutable/assets/0.Ct3zXhWG.css" rel="stylesheet">
+		<link href="./_app/immutable/assets/2.DpxCC3J6.css" rel="stylesheet"></head>
+<body><!--[--><!--[0--><!--[--><div class="app svelte-12qhfyh" style="--bg:#0b0d10;--surface:#14181d;--text:#e6e8eb;--muted:#9aa4b2;--primary:#4f8cff;--danger:#ff5c5c;--success:#3fb950;--r:8px;--rl:16px"><nav class="svelte-12qhfyh"><a href="./" class="svelte-12qhfyh">EmotionCity</a> <a href="./karta" class="svelte-12qhfyh">Карта</a> <a href="./dnevnik" class="svelte-12qhfyh">Дневник</a> <a href="./sos" class="svelte-12qhfyh">SOS</a></nav> <main class="svelte-12qhfyh"><!--[--><h1>EmotionCity</h1> <p>EmotionCity е приложение, което помага на ученици от 5. до 12. клас да назовават и разбират емоциите си.</p> <p class="note svelte-1uha8ag"><strong>Не е лечение и не е диагностика.</strong> Приложението е за обучение и самопознание и не замества специалист.</p> <ul><li><a href="./karta">Карта на емоциите</a></li> <li><a href="./dnevnik">Дневник на настроението</a></li> <li><a href="./sos">Къде да потърся помощ (SOS)</a></li></ul><!--]--><!----></main></div><!--]--><!--]--> <!--[-1--><!--]--><!--]-->
+			
+			<script>
+				{
+					__sveltekit_1cui8ja = {
+						base: new URL(".", location).pathname.slice(0, -1),
+						assets: "/emotioncity-demo"
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("./_app/immutable/entry/start.CpFZ3RMo.js"),
+						import("./_app/immutable/entry/app.ocJLtRi6.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 2],
+							data: [null,null],
+							form: null,
+							error: null
+						});
+					});
+
+					if ('serviceWorker' in navigator) {
+						const script_url = './service-worker.js';
+						const policy = globalThis?.window?.trustedTypes?.createPolicy(
+							'sveltekit-trusted-url',
+							{ createScriptURL(url) { return url; } }
+						);
+						const sanitised = policy?.createScriptURL(script_url) ?? script_url;
+						addEventListener('load', function () {
+							navigator.serviceWorker.register(sanitised);
+						});
+					}
+				}
+			</script>
+		</body></html>
