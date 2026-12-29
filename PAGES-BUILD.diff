@@ -1,0 +1,67 @@
+diff --git a/apps/web/src/app.html b/apps/web/src/app.html
+index bfeb7bd..64addeb 100644
+--- a/apps/web/src/app.html
++++ b/apps/web/src/app.html
+@@ -1,3 +1,3 @@
+ <!doctype html>
+-<html lang="bg"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />%sveltekit.head%</head>
++<html lang="bg"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="icon" href="%sveltekit.assets%/favicon.svg" type="image/svg+xml" />%sveltekit.head%</head>
+ <body>%sveltekit.body%</body></html>
+diff --git a/apps/web/src/routes/+layout.svelte b/apps/web/src/routes/+layout.svelte
+index 197b97f..4b97ede 100644
+--- a/apps/web/src/routes/+layout.svelte
++++ b/apps/web/src/routes/+layout.svelte
+@@ -1,4 +1,5 @@
+ <script lang="ts">
++  import { base } from '$app/paths';
+   import { tokens } from '@repo/ui';
+   let { children } = $props();
+   const c = tokens.color;
+@@ -7,10 +8,10 @@
+ 
+ <div class="app" {style}>
+   <nav>
+-    <a href="/">EmotionCity</a>
+-    <a href="/karta">Карта</a>
+-    <a href="/dnevnik">Дневник</a>
+-    <a href="/sos">SOS</a>
++    <a href={`${base}/`}>EmotionCity</a>
++    <a href={`${base}/karta`}>Карта</a>
++    <a href={`${base}/dnevnik`}>Дневник</a>
++    <a href={`${base}/sos`}>SOS</a>
+   </nav>
+   <main>{@render children()}</main>
+ </div>
+diff --git a/apps/web/src/routes/+page.svelte b/apps/web/src/routes/+page.svelte
+index 1f0ccfa..f2c7cdd 100644
+--- a/apps/web/src/routes/+page.svelte
++++ b/apps/web/src/routes/+page.svelte
+@@ -1,10 +1,14 @@
++<script lang="ts">
++  import { base } from '$app/paths';
++</script>
++
+ <svelte:head><title>EmotionCity</title></svelte:head>
+ <h1>EmotionCity</h1>
+ <p>EmotionCity е приложение, което помага на ученици от 5. до 12. клас да назовават и разбират емоциите си.</p>
+ <p class="note"><strong>Не е лечение и не е диагностика.</strong> Приложението е за обучение и самопознание и не замества специалист.</p>
+ <ul>
+-  <li><a href="/karta">Карта на емоциите</a></li>
+-  <li><a href="/dnevnik">Дневник на настроението</a></li>
+-  <li><a href="/sos">Къде да потърся помощ (SOS)</a></li>
++  <li><a href={`${base}/karta`}>Карта на емоциите</a></li>
++  <li><a href={`${base}/dnevnik`}>Дневник на настроението</a></li>
++  <li><a href={`${base}/sos`}>Къде да потърся помощ (SOS)</a></li>
+ </ul>
+ <style>.note { background: var(--surface); padding: 1rem; border-radius: var(--r); border-left: 4px solid var(--danger); }</style>
+diff --git a/apps/web/svelte.config.js b/apps/web/svelte.config.js
+index 946cb05..f91a29c 100644
+--- a/apps/web/svelte.config.js
++++ b/apps/web/svelte.config.js
+@@ -2,5 +2,5 @@ import adapter from '@sveltejs/adapter-static';
+ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+ export default {
+   preprocess: vitePreprocess(),
+-  kit: { adapter: adapter({ fallback: undefined }) }
++  kit: { adapter: adapter({ fallback: undefined }), paths: { base: process.env.BASE_PATH ?? '' } }
+ };
